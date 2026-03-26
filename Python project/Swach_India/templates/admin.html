@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+
+<table class="table table-striped">
+
+<tr>
+<th>Description</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for c in complaints %}
+
+<tr>
+
+<td>{{c.description}}</td>
+
+<td>{{c.status}}</td>
+
+<td>
+
+<a href="/update/{{c.id}}/In Progress"
+class="btn btn-warning btn-sm">Start</a>
+
+<a href="/update/{{c.id}}/Completed"
+class="btn btn-success btn-sm">Complete</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

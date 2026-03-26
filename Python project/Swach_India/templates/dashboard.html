@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+body{
+background: linear-gradient(135deg,#1e3c72,#2a5298);
+font-family: Arial;
+}
+
+.dashboard-title{
+text-align:center;
+color:white;
+font-size:40px;
+margin-top:20px;
+margin-bottom:30px;
+font-weight:bold;
+}
+
+.table-container{
+width:90%;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0px 10px 30px rgba(0,0,0,0.3);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:linear-gradient(45deg,#ff512f,#dd2476);
+color:white;
+padding:15px;
+font-size:18px;
+}
+
+td{
+padding:15px;
+text-align:center;
+font-size:16px;
+}
+
+tr:nth-child(even){
+background:#f2f2f2;
+}
+
+tr:hover{
+background:#e3f2fd;
+transform:scale(1.01);
+transition:0.2s;
+}
+
+img{
+border-radius:10px;
+}
+
+.status-pending{
+color:red;
+font-weight:bold;
+}
+
+.status-resolved{
+color:green;
+font-weight:bold;
+}
+
+.action-btn{
+background:linear-gradient(45deg,#00c6ff,#0072ff);
+padding:10px 20px;
+color:white;
+text-decoration:none;
+border-radius:8px;
+font-weight:bold;
+}
+
+.action-btn:hover{
+background:linear-gradient(45deg,#11998e,#38ef7d);
+}
+
+</style>
+
+<div class="dashboard-title">
+🗑 Smart Waste Complaints Dashboard
+</div>
+
+<div class="table-container">
+
+<table>
+
+<tr>
+<th>Description</th>
+<th>Latitude/Area</th>
+<th>Longitude/City</th>
+<th>Status</th>
+<th>Image</th>
+<th>Action</th>
+</tr>
+
+{% for complaint in complaints %}
+
+<tr>
+
+<td>{{ complaint.description }}</td>
+
+<td>{{ complaint.latitude }}</td>
+<td>{{ complaint.longitude }}</td>
+
+<td>
+{% if complaint.status == "Pending" %}
+<span class="status-pending">Pending</span>
+{% else %}
+<span class="status-resolved">Resolved</span>
+{% endif %}
+</td>
+
+<td>
+{% if complaint.image %}
+<img src="{{ url_for('main.uploaded_file', filename=complaint.image) }}" width="120">
+{% endif %}
+</td>
+
+<td>
+<a class="action-btn" href="/update/{{ complaint.id }}">
+Resolve
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

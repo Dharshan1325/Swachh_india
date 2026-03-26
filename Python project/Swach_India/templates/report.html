@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card p-4">
+
+<h3>Report Garbage</h3>
+
+<form method="POST" enctype="multipart/form-data">
+
+<textarea class="form-control mb-3"
+name="description"
+placeholder="Garbage description"></textarea>
+
+<input class="form-control mb-3"
+name="latitude"
+placeholder="Latitude/Area">
+
+<input class="form-control mb-3"
+name="longitude"
+placeholder="Longitude/City">
+
+<input class="form-control mb-3"
+type="file"
+name="image">
+
+<button class="btn btn-danger">
+Submit Complaint
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}
